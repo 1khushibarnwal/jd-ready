@@ -1,0 +1,22 @@
+name: Keep MongoDB Atlas Alive
+
+on:
+  schedule:
+    # Runs at 00:00 UTC on the 1st and 20th of every month (every ~20 days)
+    - cron: "0 0 1,20 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-mongo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping JDReady DB Endpoint
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" -X POST "https://vercel.app" \
+            -H "Content-Type: application/json" \
+            -d '{"email":"keepalive-check@example.com"}')
+          echo "HTTP Status: $status"
+          if [ "$status" != "200" ]; then
+            echo "MongoDB ping failed with status $status"
+            exit 1
+          fi
