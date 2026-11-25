@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Vitest unit tests
+        run: npm run test:run
+
+      - name: Run Next.js production build
+        run: npm run build
+        env:
+          MONGODB_URI: mongodb://localhost:27017/jdready-ci
+          AUTH_SECRET: ci-dummy-secret-key-for-build-check-only
+          NEXTAUTH_SECRET: ci-dummy-secret-key-for-build-check-only
+          NEXTAUTH_URL: http://localhost:3000
+          GROQ_API_KEY: gsk_dummy_ci_key
+          RESEND_API_KEY: re_dummy_ci_key
+          CLOUDINARY_CLOUD_NAME: dummy
+          CLOUDINARY_API_KEY: dummy
+          CLOUDINARY_API_SECRET: dummy
