@@ -108,7 +108,7 @@ export default function CoverLetterGenerator({ resumes, initialLetters }) {
             id="resume-select"
             value={resumeId}
             onChange={(e) => setResumeId(e.target.value)}
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           >
             {resumes.map((r) => (
               <option key={r._id} value={r._id}>
@@ -128,7 +128,7 @@ export default function CoverLetterGenerator({ resumes, initialLetters }) {
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste the full job description here..."
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           />
         </div>
 
@@ -137,7 +137,7 @@ export default function CoverLetterGenerator({ resumes, initialLetters }) {
         <button
           type="submit"
           disabled={generating}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+          className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50 inline-flex items-center gap-2"
         >
           {generating && (
             <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />

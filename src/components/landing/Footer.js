@@ -1,18 +1,20 @@
 import Link from "next/link";
-import { FileCheck2 } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
+import Logo from "@/components/Logo";
+
+const linkClass = "text-ink-secondary transition-colors hover:text-primary";
 
 export default function Footer({ session }) {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 md:grid-cols-4">
+    <footer className="border-t border-border bg-surface/50">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 md:grid-cols-4">
         <div>
-          <div className="mb-4 flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-surface">
-              <FileCheck2 size={16} />
-            </span>
+          <div className="mb-4 flex items-center gap-2.5">
+            <Logo size={32} className="rounded-lg" />
 
-            <span className="font-display text-lg font-bold">JDReady</span>
+            <span className="font-display text-lg font-bold text-ink">
+              JDReady
+            </span>
           </div>
 
           <p className="text-sm leading-7 text-ink-secondary">
@@ -22,49 +24,65 @@ export default function Footer({ session }) {
         </div>
 
         <div>
-          <h3 className="mb-4 font-semibold">Product</h3>
+          <h3 className="mb-4 text-sm font-semibold text-ink">Product</h3>
 
           <ul className="space-y-3 text-sm">
             <li>
-              <a href="#features">Features</a>
+              <a href="#features" className={linkClass}>
+                Features
+              </a>
             </li>
 
             <li>
-              <a href="#how-it-works">How it Works</a>
+              <a href="#how-it-works" className={linkClass}>
+                How it Works
+              </a>
             </li>
 
             <li>
-              <a href="#compare">Comparison</a>
+              <a href="#compare" className={linkClass}>
+                Comparison
+              </a>
             </li>
 
             <li>
-              <a href="#faq">FAQ</a>
+              <a href="#faq" className={linkClass}>
+                FAQ
+              </a>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="mb-4 font-semibold">Account</h3>
+          <h3 className="mb-4 text-sm font-semibold text-ink">Account</h3>
 
           <ul className="space-y-3 text-sm">
             {session ? (
               <>
                 <li>
-                  <Link href="/dashboard">Dashboard</Link>
+                  <Link href="/dashboard" className={linkClass}>
+                    Dashboard
+                  </Link>
                 </li>
 
                 <li>
-                  <Link href="/account">Account</Link>
+                  <Link href="/account" className={linkClass}>
+                    Account
+                  </Link>
                 </li>
               </>
             ) : (
               <>
                 <li>
-                  <Link href="/signup">Sign Up</Link>
+                  <Link href="/signup" className={linkClass}>
+                    Sign Up
+                  </Link>
                 </li>
 
                 <li>
-                  <Link href="/login">Log In</Link>
+                  <Link href="/login" className={linkClass}>
+                    Log In
+                  </Link>
                 </li>
               </>
             )}
@@ -72,41 +90,57 @@ export default function Footer({ session }) {
         </div>
 
         <div>
-          <h3 className="mb-4 font-semibold">Tools</h3>
+          <h3 className="mb-4 text-sm font-semibold text-ink">Tools</h3>
 
           <ul className="space-y-3 text-sm">
             <li>
-              <Link href="/dashboard">Resume Analysis</Link>
+              <Link href="/dashboard" className={linkClass}>
+                Resume Analysis
+              </Link>
             </li>
 
             <li>
-              <Link href="/compare">Compare against multiple JDs</Link>
+              <Link href="/compare" className={linkClass}>
+                Compare against multiple JDs
+              </Link>
             </li>
 
             <li>
-              <Link href="/builder">Resume Builder</Link>
+              <Link href="/builder" className={linkClass}>
+                Resume Builder
+              </Link>
             </li>
 
             <li>
-              <Link href="/cover-letter">Cover Letters</Link>
+              <Link href="/cover-letter" className={linkClass}>
+                Cover Letters
+              </Link>
             </li>
 
             <li>
-              <Link href="/interview-prep">Interview Prep</Link>
+              <Link href="/interview-prep" className={linkClass}>
+                Interview Prep
+              </Link>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-ink-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>© {new Date().getFullYear()} JDReady</span>
 
           <div className="flex items-center gap-5">
-            <Link href="/about" className="hover:text-ink">
+            <Link
+              href="/about"
+              className="transition-colors hover:text-primary"
+            >
               About
             </Link>
-            <Link href="/privacy" className="hover:text-ink">
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-primary"
+            >
               Privacy
             </Link>
 
@@ -116,7 +150,7 @@ export default function Footer({ session }) {
               rel="noopener noreferrer"
               aria-label="JDReady on GitHub"
               title="JDReady on GitHub"
-              className="hover:text-ink"
+              className="transition-colors hover:text-primary"
             >
               <Github size={16} />
             </a>

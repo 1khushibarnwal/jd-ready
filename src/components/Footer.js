@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileCheck2 } from "lucide-react";
+import Logo from "@/components/Logo";
 
 export default function Footer({ session }) {
   return (
@@ -8,9 +8,7 @@ export default function Footer({ session }) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
           <div className="md:col-span-1 sm:col-span-2">
             <div className="flex items-center gap-2 mb-3">
-              <span className="flex items-center justify-center h-7 w-7 rounded-md bg-ink text-surface">
-                <FileCheck2 size={15} />
-              </span>
+              <Logo size={28} className="rounded-md" />
               <span className="font-display text-lg font-bold text-ink tracking-tight">
                 JDReady
               </span>

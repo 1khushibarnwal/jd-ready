@@ -104,7 +104,7 @@ export default function CompareTool({ resumes }) {
             id="resume-select"
             value={resumeId}
             onChange={(e) => setResumeId(e.target.value)}
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           >
             {resumes.map((r) => (
               <option key={r._id} value={r._id}>
@@ -125,7 +125,7 @@ export default function CompareTool({ resumes }) {
                   value={jd.label}
                   onChange={(e) => updateJD(i, "label", e.target.value)}
                   placeholder={`Label (optional) — e.g. "Google - SWE"`}
-                  className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
                 {jds.length > 2 && (
                   <button
@@ -142,7 +142,7 @@ export default function CompareTool({ resumes }) {
                 value={jd.text}
                 onChange={(e) => updateJD(i, "text", e.target.value)}
                 placeholder={`Paste job description #${i + 1} here...`}
-                className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+                className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
               />
             </div>
           ))}
@@ -169,7 +169,7 @@ export default function CompareTool({ resumes }) {
         <button
           type="submit"
           disabled={comparing}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+          className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50 inline-flex items-center gap-2"
         >
           {comparing && (
             <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />

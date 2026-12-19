@@ -340,7 +340,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
             onChange={(e) => setAnswerText(e.target.value)}
             disabled={!!currentFeedback}
             placeholder="Type your answer as you would say it out loud..."
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink disabled:opacity-60"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-60"
           />
 
           {error && <p className="text-sm text-danger mt-2">{error}</p>}
@@ -349,7 +349,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
             <button
               onClick={handleSubmitAnswer}
               disabled={submitting}
-              className="mt-4 rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+              className="mt-4 btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50 inline-flex items-center gap-2"
             >
               {submitting && (
                 <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />
@@ -423,7 +423,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
                         key={i}
                         className={`text-sm rounded-md px-3 py-2 max-w-[90%] ${
                           m.role === "user"
-                            ? "bg-ink text-surface ml-auto"
+                            ? "bg-primary text-primary-foreground ml-auto shadow-sm"
                             : "border border-border text-ink"
                         }`}
                       >
@@ -448,7 +448,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
                     onChange={(e) => setFollowUpInput(e.target.value)}
                     disabled={followUpLoading}
                     placeholder="Ask a follow-up about this feedback..."
-                    className="flex-1 rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink disabled:opacity-60"
+                    className="flex-1 rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-60"
                   />
                   <button
                     type="submit"
@@ -462,7 +462,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
 
               <button
                 onClick={handleNext}
-                className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90"
+                className="btn-primary text-sm font-medium px-5 py-2.5"
               >
                 {currentIndex === activeSession.questions.length - 1
                   ? "Continue"
@@ -493,7 +493,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
           <button
             onClick={handleContinueRound}
             disabled={continuing}
-            className="w-full sm:w-auto rounded-md bg-ink text-surface text-sm font-medium px-6 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center justify-center gap-2"
+            className="w-full sm:w-auto btn-primary text-sm font-medium px-6 py-2.5 disabled:opacity-50 inline-flex items-center justify-center gap-2"
           >
             {continuing && (
               <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />
@@ -636,7 +636,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
             id="resume-select"
             value={resumeId}
             onChange={(e) => setResumeId(e.target.value)}
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           >
             {resumes.map((r) => (
               <option key={r._id} value={r._id}>
@@ -657,7 +657,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste the full job description here..."
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           />
         </div>
 
@@ -666,7 +666,7 @@ export default function InterviewPractice({ resumes, initialSessions }) {
         <button
           type="submit"
           disabled={starting}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+          className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50 inline-flex items-center gap-2"
         >
           {starting && (
             <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />

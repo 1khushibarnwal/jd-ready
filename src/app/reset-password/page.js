@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import AuthShell from "@/components/AuthShell";
 import PasswordInput from "@/components/PasswordInput";
 
 export default function ResetPasswordPage() {
@@ -57,8 +58,8 @@ function ResetPasswordForm() {
 
   if (!token || !email) {
     return (
-      <div className="flex-1 flex items-center justify-center px-4 py-16 bg-background">
-        <div className="w-full max-w-sm text-center">
+      <AuthShell>
+        <div className="text-center">
           <p className="text-sm text-danger mb-4">
             This reset link is missing required information. Please request a
             new one.
@@ -70,66 +71,61 @@ function ResetPasswordForm() {
             Request a new reset link
           </Link>
         </div>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-16 bg-background">
-      <div className="w-full max-w-sm">
-        <h1 className="font-display text-2xl font-semibold mb-1 text-ink">
-          Set a new password
-        </h1>
-        <p className="text-sm text-ink-secondary mb-6">
-          Resetting password for {email}
-        </p>
+    <AuthShell>
+      <h1 className="font-display text-2xl font-semibold mb-1 text-ink">
+        Set a new password
+      </h1>
+      <p className="text-sm text-ink-secondary mb-6">
+        Resetting password for {email}
+      </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              className="block text-sm font-medium mb-1"
-              htmlFor="password"
-            >
-              New password
-            </label>
-            <PasswordInput
-              id="password"
-              required
-              minLength={6}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1" htmlFor="password">
+            New password
+          </label>
+          <PasswordInput
+            id="password"
+            required
+            minLength={6}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-          <div>
-            <label
-              className="block text-sm font-medium mb-1"
-              htmlFor="confirmPassword"
-            >
-              Confirm new password
-            </label>
-            <PasswordInput
-              id="confirmPassword"
-              required
-              minLength={6}
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-          </div>
-
-          {error && <p className="text-sm text-danger">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-md bg-ink text-surface text-sm font-medium py-2 hover:opacity-90 disabled:opacity-50"
+        <div>
+          <label
+            className="block text-sm font-medium mb-1"
+            htmlFor="confirmPassword"
           >
-            {loading ? "Updating..." : "Update password"}
-          </button>
-        </form>
-      </div>
-    </div>
+            Confirm new password
+          </label>
+          <PasswordInput
+            id="confirmPassword"
+            required
+            minLength={6}
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+        </div>
+
+        {error && <p className="text-sm text-danger">{error}</p>}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full btn-primary text-sm font-medium py-2.5 disabled:opacity-50"
+        >
+          {loading ? "Updating..." : "Update password"}
+        </button>
+      </form>
+    </AuthShell>
   );
 }

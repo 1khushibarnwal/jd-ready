@@ -277,7 +277,7 @@ export default function ResumeBuilder({ initialDraft }) {
         <button
           onClick={handleDownload}
           disabled={downloading}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50"
+          className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50"
         >
           {downloading ? "Generating PDF..." : "Download PDF"}
         </button>
@@ -306,7 +306,7 @@ export default function ResumeBuilder({ initialDraft }) {
             value={genJobDescription}
             onChange={(e) => setGenJobDescription(e.target.value)}
             placeholder="Paste the job description here..."
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           />
         </div>
 
@@ -318,7 +318,7 @@ export default function ResumeBuilder({ initialDraft }) {
             value={genSkillsInput}
             onChange={(e) => setGenSkillsInput(e.target.value)}
             placeholder="React, Node.js, MongoDB, ..."
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           />
         </div>
 
@@ -330,7 +330,7 @@ export default function ResumeBuilder({ initialDraft }) {
           type="button"
           onClick={handleGenerate}
           disabled={generating}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50"
+          className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50"
         >
           {generating ? "Generating..." : "Generate resume content"}
         </button>
@@ -422,7 +422,7 @@ export default function ResumeBuilder({ initialDraft }) {
           value={draft.summary}
           onChange={(e) => updateField("summary", e.target.value)}
           placeholder="2-3 sentences summarizing your experience and strengths..."
-          className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+          className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
         />
       </Section>
 
@@ -439,7 +439,7 @@ export default function ResumeBuilder({ initialDraft }) {
                 value={highlight}
                 onChange={(e) => updateHighlight(i, e.target.value)}
                 placeholder="Builds REST APIs with Node.js and Express..."
-                className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+                className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
               />
               <button
                 onClick={() => removeHighlight(i)}
@@ -520,7 +520,7 @@ export default function ResumeBuilder({ initialDraft }) {
                           updateExperienceBullet(i, j, e.target.value)
                         }
                         placeholder="Describe an achievement or responsibility..."
-                        className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+                        className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                       />
                       <button
                         onClick={() => removeExperienceBullet(i, j)}
@@ -633,7 +633,7 @@ export default function ResumeBuilder({ initialDraft }) {
                   onChange={(e) =>
                     updateProject(i, "description", e.target.value)
                   }
-                  className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
             </div>
@@ -653,7 +653,7 @@ export default function ResumeBuilder({ initialDraft }) {
           value={skillsInput}
           onChange={(e) => updateSkills(e.target.value)}
           placeholder="React, Node.js, MongoDB, ..."
-          className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+          className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
         />
       </Section>
     </div>
@@ -690,7 +690,7 @@ function Field({ label, value, onChange }) {
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+        className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
       />
     </div>
   );

@@ -185,16 +185,52 @@ export default function AnalysisResults({ analysis, resumeId }) {
   }
 
   return (
-    <div className="border border-border rounded-lg p-6 space-y-6">
-      <div className="flex items-center gap-4">
+    <div className="rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-7 space-y-7">
+      <div className="flex items-center gap-5">
         <div
-          className={`font-mono text-4xl font-semibold ${scoreColor(analysis.matchScore)}`}
+          className={`relative h-24 w-24 shrink-0 ${scoreColor(analysis.matchScore)}`}
         >
-          {analysis.matchScore}
+          <svg
+            viewBox="0 0 100 100"
+            className="h-full w-full -rotate-90"
+            aria-hidden
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              strokeWidth="9"
+              className="stroke-border"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              strokeWidth="9"
+              strokeLinecap="round"
+              stroke="currentColor"
+              strokeDasharray={2 * Math.PI * 42}
+              strokeDashoffset={
+                2 *
+                Math.PI *
+                42 *
+                (1 - Math.min(100, Math.max(0, analysis.matchScore)) / 100)
+              }
+              style={{ transition: "stroke-dashoffset 1s ease-out" }}
+            />
+          </svg>
+          <div className="absolute inset-0 flex items-center justify-center font-mono text-3xl font-semibold">
+            {analysis.matchScore}
+          </div>
         </div>
-        <div className="text-sm text-ink-secondary">
-          / 100 match score
-          <p className="mt-1">
+        <div className="min-w-0 text-sm text-ink-secondary">
+          <span className="font-display text-base font-semibold text-ink">
+            Match score
+          </span>{" "}
+          · out of 100
+          <p className="mt-1.5 leading-relaxed">
             <FormattedText text={analysis.summary} />
           </p>
         </div>
@@ -202,13 +238,16 @@ export default function AnalysisResults({ analysis, resumeId }) {
 
       <div className="grid sm:grid-cols-2 gap-6">
         <div>
-          <h3 className="text-sm font-semibold mb-2 text-success">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-success">
             Matched skills
           </h3>
           {analysis.matchedSkills?.length ? (
-            <ul className="space-y-1">
+            <ul className="flex flex-wrap gap-2">
               {analysis.matchedSkills.map((skill, i) => (
-                <li key={i} className="text-sm text-ink">
+                <li
+                  key={i}
+                  className="rounded-full border border-success/25 bg-success/10 px-2.5 py-1 text-xs font-medium text-success"
+                >
                   ✓ {skill}
                 </li>
               ))}
@@ -219,13 +258,16 @@ export default function AnalysisResults({ analysis, resumeId }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold mb-2 text-danger">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-danger">
             Missing skills
           </h3>
           {analysis.missingSkills?.length ? (
-            <ul className="space-y-1">
+            <ul className="flex flex-wrap gap-2">
               {analysis.missingSkills.map((skill, i) => (
-                <li key={i} className="text-sm text-ink">
+                <li
+                  key={i}
+                  className="rounded-full border border-danger/25 bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger"
+                >
                   ✗ {skill}
                 </li>
               ))}
@@ -237,7 +279,9 @@ export default function AnalysisResults({ analysis, resumeId }) {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold mb-1">Suggestions</h3>
+        <h3 className="mb-1.5 font-display text-lg font-semibold text-ink">
+          Suggestions
+        </h3>
         {resumeId && suggestions.length > 0 && (
           <p className="text-xs text-ink-secondary mb-3">
             Check the ones you want, edit the wording if you&apos;d like, then
@@ -250,7 +294,14 @@ export default function AnalysisResults({ analysis, resumeId }) {
         {suggestions.length ? (
           <ul className="space-y-3">
             {suggestions.map((suggestion, i) => (
-              <li key={i} className="text-sm text-ink">
+              <li
+                key={i}
+                className={`rounded-xl border p-3.5 text-sm text-ink transition-colors ${
+                  approved[i]
+                    ? "border-primary/40 bg-primary-soft"
+                    : "border-border bg-background/50 hover:border-primary/30"
+                }`}
+              >
                 {resumeId ? (
                   <div className="space-y-2">
                     <div className="flex items-start gap-2">
@@ -282,7 +333,7 @@ export default function AnalysisResults({ analysis, resumeId }) {
                           rows={2}
                           value={editedText[i] ?? suggestion}
                           onChange={(e) => updateEditedText(i, e.target.value)}
-                          className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+                          className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                         />
                         <p className="text-xs text-ink-secondary mt-1">
                           This exact wording is what will be applied — edit it
@@ -319,7 +370,7 @@ export default function AnalysisResults({ analysis, resumeId }) {
               type="button"
               onClick={handleApply}
               disabled={approvedCount === 0 || tweaking}
-              className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+              className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50 inline-flex items-center gap-2"
             >
               {tweaking && (
                 <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />
@@ -354,7 +405,7 @@ export default function AnalysisResults({ analysis, resumeId }) {
               type="button"
               onClick={handleDownloadPdf}
               disabled={downloadingPdf}
-              className="rounded-md bg-ink text-surface text-sm font-medium px-4 py-2 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+              className="btn-primary text-sm font-medium px-4 py-2 disabled:opacity-50 inline-flex items-center gap-2"
             >
               {downloadingPdf && (
                 <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />

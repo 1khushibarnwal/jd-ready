@@ -7,16 +7,15 @@ export default function AnimatedCard({ children, className = "" }) {
     <motion.div
       className={className}
       whileHover={{
-        y: -8,
-        scale: 1.02,
+        y: -4,
       }}
       whileTap={{
-        scale: 0.98,
+        scale: 0.99,
       }}
       transition={{
         type: "spring",
-        stiffness: 250,
-        damping: 20,
+        stiffness: 300,
+        damping: 24,
       }}
     >
       {children}

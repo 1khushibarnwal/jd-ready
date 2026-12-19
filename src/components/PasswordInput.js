@@ -24,7 +24,7 @@ export default function PasswordInput({
         autoComplete={autoComplete}
         value={value}
         onChange={onChange}
-        className={`w-full rounded-md border border-border px-3 py-2 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-ink ${className}`}
+        className={`w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary ${className}`}
       />
       <button
         type="button"

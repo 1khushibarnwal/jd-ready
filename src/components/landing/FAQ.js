@@ -1,25 +1,35 @@
+import { Plus } from "lucide-react";
+
 import FadeIn from "@/components/animations/FadeIn";
 import { faqs } from "@/data/landing";
 
 export default function FAQ() {
   return (
-    <section className="border-t border-border py-20">
+    <section
+      id="faq"
+      className="border-t border-border bg-surface/50 py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <FadeIn>
-          <h2 className="font-display text-3xl font-bold text-ink">
-            Frequently Asked Questions
-          </h2>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
+              FAQ
+            </p>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
         </FadeIn>
 
-        <div className="mt-10 space-y-4">
+        <div className="mt-12 space-y-3">
           {faqs.map((faq, index) => (
-            <FadeIn key={faq.q} delay={index * 0.08}>
-              <details className="group rounded-xl border border-border bg-surface p-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between font-medium gap-4 text-sm sm:text-base">
+            <FadeIn key={faq.q} delay={index * 0.06}>
+              <details className="group rounded-2xl border border-border bg-surface px-5 py-4 shadow-card transition-colors open:border-primary/40 hover:border-primary/30">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink sm:text-base [&::-webkit-details-marker]:hidden">
                   {faq.q}
 
-                  <span className="transition-transform group-open:rotate-45">
-                    +
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary transition-transform duration-200 group-open:rotate-45">
+                    <Plus size={15} />
                   </span>
                 </summary>
 

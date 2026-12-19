@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { UploadCloud, FileText, CheckCircle2 } from "lucide-react";
 import AnalysisResults from "@/components/AnalysisResults";
 
 export default function ResumeAnalyzer() {
@@ -115,26 +116,66 @@ export default function ResumeAnalyzer() {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-5 rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-7"
+      >
         <div>
           <label
-            className="block text-sm font-medium mb-1"
+            className="block text-sm font-medium mb-1.5 text-ink"
             htmlFor="resume-file"
           >
             Resume (.pdf or .docx)
           </label>
-          <input
-            id="resume-file"
-            type="file"
-            accept=".pdf,.docx"
-            disabled={isBusy}
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="w-full text-sm border border-border rounded-md px-3 py-2 file:mr-3 file:rounded-md file:border-0 file:bg-background file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:bg-border disabled:opacity-50"
-          />
+          <label
+            htmlFor="resume-file"
+            className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors focus-within:border-primary has-[:disabled]:opacity-50 ${
+              file
+                ? "border-success/50 bg-success/5"
+                : "border-border bg-background hover:border-primary/50 hover:bg-primary-soft"
+            }`}
+          >
+            <span
+              className={`flex h-11 w-11 items-center justify-center rounded-full ${
+                file
+                  ? "bg-success/15 text-success"
+                  : "bg-primary-soft text-primary"
+              }`}
+            >
+              {file ? <CheckCircle2 size={22} /> : <UploadCloud size={22} />}
+            </span>
+            {file ? (
+              <span className="flex max-w-full items-center gap-1.5 text-sm font-medium text-ink">
+                <FileText size={15} className="shrink-0" />
+                <span className="truncate">{file.name}</span>
+              </span>
+            ) : (
+              <span className="text-sm text-ink">
+                <span className="font-semibold text-primary">
+                  Click to upload
+                </span>{" "}
+                your resume
+              </span>
+            )}
+            <span className="text-xs text-ink-secondary">
+              {file ? "Click to choose a different file" : "PDF or DOCX"}
+            </span>
+            <input
+              id="resume-file"
+              type="file"
+              accept=".pdf,.docx"
+              disabled={isBusy}
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              className="sr-only"
+            />
+          </label>
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1" htmlFor="jd">
+          <label
+            className="block text-sm font-medium mb-1.5 text-ink"
+            htmlFor="jd"
+          >
             Job description
           </label>
           <textarea
@@ -144,7 +185,7 @@ export default function ResumeAnalyzer() {
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste the full job description here..."
-            className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink disabled:opacity-50"
+            className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-50"
           />
           <p className="text-xs text-ink-secondary mt-1">
             {jobDescription.trim().length < 30
@@ -158,7 +199,7 @@ export default function ResumeAnalyzer() {
         <button
           type="submit"
           disabled={isBusy}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-5 py-2.5 hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2"
+          className="btn-primary text-sm font-medium px-5 py-2.5 disabled:opacity-50 inline-flex items-center gap-2"
         >
           {isBusy && (
             <span className="h-3.5 w-3.5 border-2 border-surface/40 border-t-surface rounded-full animate-spin" />

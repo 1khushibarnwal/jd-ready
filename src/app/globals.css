@@ -6,30 +6,54 @@
 
 :root {
   /* Indigo & Gold — light mode */
-  --background: #f7f8fa;
+  --background: #f7f8fc;
   --surface: #ffffff;
-  --ink: #1b2559;
+  --ink: #141a44;
   --ink-secondary: #5a6478;
   --accent: #b8860b;
   --accent-foreground: #ffffff;
-  --border: #e2e4ea;
-  --success: #1f7a5c;
+  --border: #e4e6ef;
+  --success: #12805c;
   --warning: #b8860b;
-  --danger: #b3261e;
+  --danger: #c0352b;
+
+  /* Primary brand action color (buttons, focus rings, active states) */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgb(79 70 229 / 0.08);
+
+  /* Elevation */
+  --shadow-card:
+    0 1px 2px rgb(20 26 68 / 0.04), 0 4px 16px rgb(20 26 68 / 0.05);
+  --shadow-lift:
+    0 2px 4px rgb(20 26 68 / 0.05), 0 12px 32px rgb(20 26 68 / 0.1);
+  --shadow-glow: 0 8px 30px rgb(79 70 229 / 0.35);
 }
 
 .dark {
   /* Indigo & Gold — dark mode */
-  --background: #10131c;
-  --surface: #171b29;
-  --ink: #e7e9f0;
+  --background: #0d1019;
+  --surface: #151927;
+  --ink: #eceef6;
   --ink-secondary: #9aa2b8;
   --accent: #e8b923;
-  --accent-foreground: #1b2559;
-  --border: #262b3d;
+  --accent-foreground: #141a44;
+  --border: #252a3d;
   --success: #34a37c;
   --warning: #e8b923;
   --danger: #e0564c;
+
+  --primary: #6366f1;
+  --primary-hover: #7578f5;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgb(99 102 241 / 0.14);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4);
+  --shadow-glow: 0 8px 30px rgb(99 102 241 / 0.4);
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -43,15 +67,62 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-glow: var(--shadow-glow);
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-plex-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--ink);
-  font-family: var(--font-sans);
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Form controls: one consistent, theme-aware look everywhere. Declared in
+     the base layer so any utility class on a specific field still wins. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    background-color: var(--surface);
+    color: var(--ink);
+    border-radius: 0.625rem;
+    box-shadow: 0 1px 2px rgb(20 26 68 / 0.04);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in srgb, var(--ink-secondary) 70%, transparent);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
 }
 
 /* Every clickable element should show a pointer cursor — buttons don't get
@@ -74,4 +145,101 @@ body,
     background-color 0.15s ease,
     border-color 0.15s ease,
     color 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keep anchored sections clear of the sticky header */
+}
+
+/* ---------- Reusable SaaS-style utilities ---------- */
+
+/* Gradient headline text */
+@utility text-gradient {
+  background-image: linear-gradient(
+    120deg,
+    var(--primary) 0%,
+    #8b5cf6 55%,
+    var(--accent) 120%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint grid backdrop that fades out toward the edges */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    #000 30%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    #000 30%,
+    transparent 75%
+  );
+}
+
+/* Primary call-to-action button (works on <a>, <button>) */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 88%, white),
+    var(--primary)
+  );
+  color: var(--primary-foreground);
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 1px 2px rgb(20 26 68 / 0.2),
+    0 6px 18px rgb(79 70 229 / 0.28);
+  transition:
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+  &:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 2px 4px rgb(20 26 68 / 0.2),
+      0 10px 26px rgb(79 70 229 / 0.38);
+  }
+}
+
+/* Secondary / outline button */
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgb(20 26 68 / 0.05);
+  &:hover {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    background: var(--primary-soft);
+  }
 }

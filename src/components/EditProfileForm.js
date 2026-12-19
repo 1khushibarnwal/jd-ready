@@ -97,7 +97,7 @@ export default function EditProfileForm({ initialName, initialEmail }) {
           onChange={(e) => setName(e.target.value)}
           required
           minLength={2}
-          className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+          className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
         />
       </div>
       <div>
@@ -109,7 +109,7 @@ export default function EditProfileForm({ initialName, initialEmail }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="w-full rounded-md border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
+          className="w-full rounded-[0.625rem] border border-border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
         />
         <p className="mt-1 text-xs text-ink-secondary">
           This is also what you log in with — changing it takes effect right
@@ -123,7 +123,7 @@ export default function EditProfileForm({ initialName, initialEmail }) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-ink text-surface text-sm font-medium px-4 py-2 hover:opacity-90 disabled:opacity-50"
+          className="btn-primary text-sm font-medium px-4 py-2 disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save changes"}
         </button>

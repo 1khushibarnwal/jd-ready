@@ -14,10 +14,23 @@ export default function Logo({ size = 32, className = "" }) {
       role="img"
       aria-label="JDReady logo"
     >
-      <rect width="40" height="40" rx="10" fill="#1B2559" />
+      <defs>
+        <linearGradient
+          id="jdready-logo-bg"
+          x1="0"
+          y1="0"
+          x2="40"
+          y2="40"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#5B54F0" />
+          <stop offset="1" stopColor="#3B33C4" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="10" fill="url(#jdready-logo-bg)" />
       {/* Document body with a folded top-right corner */}
       <path d="M12 8H24L28 12V32H12V8Z" fill="#FFFFFF" />
-      <path d="M24 8L28 12H24V8Z" fill="#B8860B" />
+      <path d="M24 8L28 12H24V8Z" fill="#E8B923" />
       {/* Checkmark — "approved" / readiness signal */}
       <path
         d="M15 21L19 25L27 15"

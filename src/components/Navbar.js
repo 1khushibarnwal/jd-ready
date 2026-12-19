@@ -63,13 +63,11 @@ export default function Navbar({ user }) {
   const initial = user.name?.[0]?.toUpperCase() || "?";
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-surface/80 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         {/* Logo — the first thing that should catch the eye */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="flex items-center justify-center h-8 w-8 rounded-md bg-ink text-surface">
-            <Logo size={32} />
-          </span>
+          <Logo size={32} className="rounded-lg shadow-sm" />
           <span className="font-display text-xl font-bold text-ink tracking-tight">
             JDReady
           </span>
@@ -85,10 +83,11 @@ export default function Navbar({ user }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-background text-ink"
-                    : "text-ink-secondary hover:text-ink"
+                    ? "bg-primary-soft text-primary"
+                    : "text-ink-secondary hover:bg-background hover:text-ink"
                 }`}
               >
                 <Icon size={15} />
@@ -125,14 +124,14 @@ export default function Navbar({ user }) {
               onClick={() => setMenuOpen((v) => !v)}
               className="flex items-center gap-2 rounded-md pl-1 pr-2 py-1 hover:bg-background transition-colors"
             >
-              <span className="flex items-center justify-center h-7 w-7 rounded-full bg-accent text-accent-foreground text-sm font-semibold">
+              <span className="flex items-center justify-center h-7 w-7 rounded-full bg-primary text-primary-foreground text-sm font-semibold ring-2 ring-primary/20">
                 {initial}
               </span>
               <ChevronDown size={14} className="text-ink-secondary" />
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 mt-2 w-56 rounded-md border border-border bg-surface shadow-lg py-1 z-50">
+              <div className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-surface shadow-lift py-1 z-50">
                 <div className="px-3 py-2 border-b border-border">
                   <p className="text-sm font-medium text-ink truncate">
                     {user.name}
@@ -186,7 +185,9 @@ export default function Navbar({ user }) {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium ${
-                  isActive ? "bg-background text-ink" : "text-ink-secondary"
+                  isActive
+                    ? "bg-primary-soft text-primary"
+                    : "text-ink-secondary hover:bg-background"
                 }`}
               >
                 <Icon size={16} />

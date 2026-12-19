@@ -31,7 +31,7 @@ export default async function NotFound() {
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Link
           href={homeHref}
-          className="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface transition hover:opacity-90"
+          className="btn-primary px-5 py-2.5 text-sm font-medium transition"
         >
           {session ? "Go to dashboard" : "Go to homepage"}
         </Link>
