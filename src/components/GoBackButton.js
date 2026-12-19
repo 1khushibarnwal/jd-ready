@@ -8,7 +8,7 @@ export default function GoBackButton() {
   return (
     <button
       onClick={() => router.back()}
-      className="text-sm font-medium text-ink-secondary underline hover:text-ink"
+      className="text-sm font-medium text-ink-secondary underline underline-offset-4 transition-colors hover:text-primary"
     >
       Go back
     </button>
