@@ -11,6 +11,41 @@ Upload your resume and a job description, and get an instant match score, the sk
 > Analyze your resume against a job description, generate tailored resume content, practice interviews, and manage your job-search history in one place.
 
 ---
+## 🚀 Why JDReady?
+
+**Stop guessing. Start applying strategically.**
+
+Job hunting isn't just about having a good resume. It's about having the right resume for the right job.
+
+You can spend hours applying to positions, tweaking your resume, writing cover letters, and preparing for interviews—without knowing whether your profile actually aligns with what employers are looking for.
+
+**JDReady helps you eliminate that guesswork.**
+
+### 🎯 Your Job Search, Smarter
+
+JDReady is an AI-powered job preparation platform that helps you understand where you stand, identify what needs improvement, and prepare more strategically for your next opportunity.
+
+### Why Use JDReady?
+
+- **Know Your Fit Before You Apply:** Analyze your resume against a job description to discover your match score, relevant skills, missing skills, and specific areas that need improvement.
+- **Consistent, Reliable Scoring:** Multi-sample AI consensus with median score aggregation helps reduce scoring variability. Results are cached for the same resume–job description pair, so you don't have to repeat the analysis.
+- **Improve Without Losing Control:** Review resume suggestions individually, generate tailored wording with AI, edit it yourself, and apply only the changes you approve. Your experience stays yours.
+- **Find the Right Opportunities:** Compare multiple job descriptions side by side and discover which roles align best with your current resume.
+- **Build a Resume From Scratch:** No existing resume? Use the guided ATS-friendly builder to create a professional resume with clean, single-column templates.
+- **Create Tailored Applications:** Generate job-specific resume content and customized cover letters without inventing qualifications or experience you don't have.
+- **Prepare for Interviews:** Practice behavioral and technical questions tailored to your resume and target role, receive feedback on your answers, and track your performance across sessions.
+- **Keep Everything Organized:** Your resume analyses, cover letters, and interview sessions are saved in one place, making your job search easier to manage.
+
+### 🧩 More Than a Resume Checker
+
+JDReady isn't just designed to tell you whether your resume matches a job.
+
+It's designed to help you **understand the gap, improve your application, and prepare for the opportunity.**
+
+Resume analysis, resume optimization, job comparison, resume building, cover letters, and interview preparation—all in one platform.
+
+**One platform. Better applications. Smarter preparation.**
+---
 
 ## Features
 
