@@ -8,6 +8,7 @@ import Analysis from "@/models/Analysis";
 import CoverLetter from "@/models/CoverLetter";
 import ResumeDraft from "@/models/ResumeDraft";
 import cloudinary from "@/lib/cloudinary";
+import InterviewSession from "@/models/InterviewSession";
 
 const updateProfileSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters"),
@@ -95,6 +96,7 @@ export async function DELETE() {
       Analysis.deleteMany({ user: userId }),
       CoverLetter.deleteMany({ user: userId }),
       ResumeDraft.deleteMany({ user: userId }),
+      InterviewSession.deleteMany({ user: userId }),
       User.deleteOne({ _id: userId }),
     ]);
 
